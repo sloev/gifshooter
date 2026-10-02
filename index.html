@@ -1,156 +1,71 @@
 <!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="/logo.gif" />
+    <title>gifshooter</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Landing: pick a canvas to paint on, or present one -->
+    <main id="landing" class="view" hidden>
+      <img class="logo" src="/logo.gif" alt="" />
+      <h1>gifshooter</h1>
 
-    <title>Vite App</title>
-    <style>
-        html,
-        body {
-        max-width: 100%;
-            -webkit-touch-callout:none;
--webkit-user-select:none;
--khtml-user-select:none;
--moz-user-select:none;
--ms-user-select:none;
-user-select:none;
--webkit-tap-highlight-color:rgba(0,0,0,0);
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            color: aquamarine;
+      <section class="card">
+        <h2>Paint</h2>
+        <form id="join-form" class="row">
+          <input id="join-code" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="canvas code" maxlength="24" />
+          <button type="submit">Join</button>
+        </form>
+        <button id="join-public" class="secondary">Join the public canvas</button>
+      </section>
 
-            background-color: black;
-            
-        }
-        
-h1 {            color:aquamarine;text-align: center;
-}
-        #setting {
-            padding: 0;
-            position: absolute;
-            z-index: 10;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 1;
-            -webkit-transition: opacity 2s;
-            -moz-transition: opacity 2s;
-            -o-transition: opacity 2s;
-            transition: opacity 2s;
-        }
+      <section class="card">
+        <h2>Present</h2>
+        <button id="present-new">New canvas with shortcode</button>
+        <form id="present-form" class="row">
+          <input id="present-name" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="room name" maxlength="24" />
+          <button type="submit">Present named</button>
+        </form>
+        <button id="present-public" class="secondary">Present the public canvas</button>
+      </section>
+      <p class="fine">Peer-to-peer over WebRTC, signalled through public Nostr relays. No server of our own.</p>
+    </main>
 
-        #canvas {
-            position: absolute;
-            z-index: 0;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            padding: 0
-        }
-
-        #home {
-            position: absolute;
-            z-index: 10;
-            top: 0;
-            left: 0;
-        }
-
-        .online {
-            position: absolute;
-            z-index: 10;
-            right: 0;
-            bottom: 0;
-        }
-
-        #phone {
-            width: 100%;
-            position: absolute;
-            top: 50px;
-        }
-
-        .gifs {
-            height: 50vw;
-
-            display: flex;
-            margin: 10px 0 10px 0;
-        }
-
-        .gifbutton {
-            padding: 0 10px 0 10px;
-            background-color: aquamarine;
-            color: black;
-            margin: 0 10px 0 10px;
-        }
-
-        #expand {
-    border-radius: 50px;
-
-    width: 300px;
-    margin: 0 auto;
-    overflow: hidden;
-    position: relative;
-   
-            flex-grow: 1;
-        }
-
-        #shootbutton {
-            overflow: hidden;
-    position: absolute;
-    background: red;
-    width: 250vw;
-    height: 75vw;
-    top: -25%;
-    left: 50%;
-    margin-left: -125vw;
-    transition: 0.1s;
-
-        }
-        #shootbutton:hover, #shootbutton:active{background: rgb(173, 255, 20);}
-    </style>
-</head>
-
-<body>
-
-
-    <div id="setting">
-        <label for="room">Room:</label>
-        <input tname="room" id="room" type="text" value="default">
-        <label for="present">Present mode?</label>
-        <input id="present" type="checkbox" name="present mode" id="">
-        <button id="go" type="submit">GIF SHOOOOT!</button>
-    </div>
-    <canvas id="game" width="100%" height="100%" style="background: black"></canvas>
-    <button id="home" type="submit" style="display:none;">←</button>
-    <div class="online"> 
-        <div id="online">0 peers        </div>       
-
-            <canvas id="qr" width="20vw" height="20vw" style="display:none"></canvas>
-
-</div>
-    <div id="phone" style="display:none;">
-        <img id="logo" alt="">
-        <div class="gifs">
-            <button id="previousgif" class="gifbutton">←</button>
-            <div id="expand">
-                <canvas id="shootbutton" width="100%" height="50%" ></canvas>
-            </div>
-            <button id="nextgif" class="gifbutton">→</button>
+    <!-- Present: the shared animated board -->
+    <div id="present" class="view" hidden>
+      <canvas id="board"></canvas>
+      <header id="present-bar">
+        <canvas id="qr"></canvas>
+        <div>
+          <div class="code-label">canvas code</div>
+          <div id="present-code" class="code"></div>
+          <div id="present-url" class="url"></div>
         </div>
-        <button id="reset" style="width:100%" >point to display and calibrate</button>
-
-
+        <div id="present-peers" class="peers">0 painters</div>
+      </header>
     </div>
 
+    <!-- Paint: fullscreen trackpad -->
+    <div id="paint" class="view" hidden>
+      <canvas id="pad"></canvas>
+      <div id="paint-status" class="status">looking for the screen…</div>
+      <button id="hold-exit" class="hold corner tl" aria-label="Hold 5 seconds to exit"><span>✕</span></button>
+      <button id="hold-gif" class="hold corner tr" aria-label="Hold 5 seconds to pick a gif"><canvas id="gif-preview" width="96" height="96"></canvas></button>
+      <div id="picker" hidden>
+        <div class="picker-head">
+          <span>Pick a gif</span>
+          <button id="picker-close" class="secondary">Back</button>
+        </div>
+        <div id="picker-grid"></div>
+      </div>
+    </div>
 
-    <script type="module" src="/main.js"></script>
-</body>
-
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
