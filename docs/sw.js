@@ -1,13 +1,12 @@
 // Service worker template. vite.config.js fills in the build hash and the list of
 // app-shell files to precache, and emits the result as sw.js.
-const VERSION = 'de5110bb6bb2'
+const VERSION = 'dfa26a0f565f'
 const PRECACHE = [
   "./",
-  "assets/index--MxQu9yR.js",
-  "assets/paint-CvjQi0tw.js",
-  "assets/present-B6DDBd1O.js",
-  "assets/share-C4qDexdu.js",
-  "assets/werift-Db14-P0w.js",
+  "assets/index-z4MqtI1l.js",
+  "assets/paint-DkOXb9OB.js",
+  "assets/present-C2eG_2rd.js",
+  "assets/share-DW4DooXg.js",
   "assets/index-D-oyhm_2.css",
   "favicon.png",
   "icons/apple-touch-icon.png",
