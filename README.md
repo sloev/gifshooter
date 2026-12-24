@@ -13,7 +13,7 @@ screen publishes its presence on the topic `gifshooter:canvas:<code>` (a 2-minut
 that CORVAX renews) and accepts DataChannels; phones watch that topic and connect to
 each screen they see, then stream their cursor straight to it. Signalling goes over
 HTTPS through CORVAX anchors (ordinary peers anyone can run, falling back to
-`corvax.sloev.workers.dev`), and connections that can't go direct are relayed. There's
+`corvax.supernihil.party`), and connections that can't go direct are relayed. There's
 no server of our own; the site is static (GitHub Pages from `docs/`).
 
 To use specific anchors, add `&anchors=<anchor line or http(s) URL>,…` to the URL (screen
